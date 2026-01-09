@@ -7,6 +7,10 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Check for saved theme preference or default to 'light'
     const currentTheme = localStorage.getItem('theme') || 'light';
+    
+    // Remove both classes first to avoid conflicts
+    body.classList.remove('light-theme', 'dark-theme');
+    // Add the correct theme class
     body.classList.add(currentTheme + '-theme');
     
     // Theme toggle functionality

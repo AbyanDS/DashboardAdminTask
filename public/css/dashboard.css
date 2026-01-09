@@ -1077,13 +1077,13 @@ body.dark-theme .notification-icon.subscription {
 
 .location-bar-fill {
     height: 100%;
-    background: #E5E7EB;
+    background: #1a1a1a;
     border-radius: 4px;
     transition: width 0.5s ease;
 }
 
 body.dark-theme .location-bar-fill {
-    background: #3F3F46;
+    background: #FFFFFF;
 }
 
 .header-actions-sm {

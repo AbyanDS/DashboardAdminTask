@@ -277,20 +277,26 @@
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
+let mainChart, deviceChart, productChart;
+
 document.addEventListener('DOMContentLoaded', function() {
-    const colors = {
-        primary: document.body.classList.contains('dark-theme') ? '#FFFFFF' : '#1a1a1a',
-        secondary: document.body.classList.contains('dark-theme') ? '#A1A1AA' : '#6B7280',
-        gridColor: document.body.classList.contains('dark-theme') ? '#27272A' : '#E5E7EB',
-        purple: '#8B5CF6',
-        blue: '#3B82F6',
-        gray: document.body.classList.contains('dark-theme') ? '#52525B' : '#E5E7EB',
-        pink: '#F87171'
-    };
+    function getColors() {
+        return {
+            primary: document.body.classList.contains('dark-theme') ? '#FFFFFF' : '#1a1a1a',
+            secondary: document.body.classList.contains('dark-theme') ? '#A1A1AA' : '#6B7280',
+            gridColor: document.body.classList.contains('dark-theme') ? '#27272A' : '#E5E7EB',
+            purple: '#8B5CF6',
+            blue: '#3B82F6',
+            gray: document.body.classList.contains('dark-theme') ? '#FFFFFF' : '#1a1a1a',
+            pink: '#F87171'
+        };
+    }
+    
+    const colors = getColors();
     
     // Main Chart
     const mainCtx = document.getElementById('overviewMainChart').getContext('2d');
-    const mainChart = new Chart(mainCtx, {
+    mainChart = new Chart(mainCtx, {
         type: 'line',
         data: {
             labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
@@ -326,7 +332,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Device Chart
     const deviceCtx = document.getElementById('overviewDeviceChart').getContext('2d');
-    const deviceChart = new Chart(deviceCtx, {
+    deviceChart = new Chart(deviceCtx, {
         type: 'bar',
         data: {
             labels: ['Linux', 'Mac', 'iOS', 'Windows', 'Android', 'Other'],
@@ -362,7 +368,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Product Chart
     const productCtx = document.getElementById('overviewProductChart').getContext('2d');
-    const productChart = new Chart(productCtx, {
+    productChart = new Chart(productCtx, {
         type: 'bar',
         data: {
             labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
@@ -393,6 +399,40 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
     });
+    
+    // Update charts theme function
+    window.updateChartsTheme = function() {
+        const newColors = getColors();
+        
+        // Update Main Chart
+        if (mainChart) {
+            mainChart.options.scales.y.grid.color = newColors.gridColor;
+            mainChart.options.scales.y.ticks.color = newColors.secondary;
+            mainChart.options.scales.x.ticks.color = newColors.secondary;
+            mainChart.update();
+        }
+        
+        // Update Device Chart
+        if (deviceChart) {
+            deviceChart.data.datasets[0].backgroundColor = [
+                newColors.gray, newColors.gray, newColors.gray, 
+                newColors.gray, newColors.blue, newColors.gray
+            ];
+            deviceChart.options.scales.y.grid.color = newColors.gridColor;
+            deviceChart.options.scales.y.ticks.color = newColors.secondary;
+            deviceChart.options.scales.x.ticks.color = newColors.secondary;
+            deviceChart.update();
+        }
+        
+        // Update Product Chart
+        if (productChart) {
+            productChart.data.datasets[1].backgroundColor = newColors.gray;
+            productChart.options.scales.y.grid.color = newColors.gridColor;
+            productChart.options.scales.y.ticks.color = newColors.secondary;
+            productChart.options.scales.x.ticks.color = newColors.secondary;
+            productChart.update();
+        }
+    };
     
     // Handle window resize for responsive charts
     let resizeTimer;
